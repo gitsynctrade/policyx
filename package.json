@@ -1,0 +1,43 @@
+{
+  "name": "policyx",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Policy-as-Code Agent Framework — build AI agents that execute against natural-language policies with explainable decision logs.",
+  "repository": "github.com/gitsynctrade/policyx",
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "tsc -b",
+    "dev": "tsc -b --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "clean": "rm -rf packages/*/dist packages/*/node_modules node_modules",
+    "examples:cloud-cost": "tsx examples/cloud-cost-optimizer/agent.ts",
+    "examples:email-triage": "tsx examples/email-triage/agent.ts",
+    "examples:ci-firefighter": "tsx examples/ci-firefighter/agent.ts",
+    "docs:dev": "cd docs && npm run start",
+    "docs:build": "cd docs && npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "tsx": "^4.19.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "ai-agent",
+    "policy-as-code",
+    "llm",
+    "automation",
+    "explainable-ai",
+    "constraint-engine"
+  ]
+}
